@@ -1,0 +1,12 @@
+package com.synorya.model;
+
+public enum NotificationType {
+    ISSUE_CREATED,
+    ISSUE_ASSIGNED,
+    ISSUE_STATUS_CHANGED,
+    ISSUE_PRIORITY_CHANGED,
+    ISSUE_COMMENT_ADDED,
+    ISSUE_UPDATED,
+    ISSUE_DUE_DATE_CHANGED,
+    SYSTEM_NOTIFICATION
+}

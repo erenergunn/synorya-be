@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: synorya-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: synorya
+      POSTGRES_USER: synorya_user
+      POSTGRES_PASSWORD: synorya_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+    networks:
+      - synorya-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: synorya-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - synorya-network
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: synorya-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@synorya.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    networks:
+      - synorya-network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  synorya-network:
+    driver: bridge

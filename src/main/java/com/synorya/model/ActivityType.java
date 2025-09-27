@@ -1,0 +1,13 @@
+package com.synorya.model;
+
+public enum ActivityType {
+    CREATED,
+    STATUS_CHANGED,
+    ASSIGNEE_CHANGED,
+    PRIORITY_CHANGED,
+    DESCRIPTION_UPDATED,
+    TITLE_UPDATED,
+    DUE_DATE_CHANGED,
+    LABELS_UPDATED,
+    COMMENT_ADDED
+}
